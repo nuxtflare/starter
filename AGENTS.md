@@ -30,16 +30,17 @@ release. Add a tool name to select part of the graph. For example, run
 
 <!--VITE PLUS END-->
 
-# Starter — Nuxt 5 + NuxtFlare
+# Nuxt 5 + NuxtFlare Template
 
-Minimal starter template using **Nuxt 5**, **Nuxt UI**, **Vite+**, and **NuxtFlare** on **Cloudflare Workers**.
+Built with **Nuxt 5**, **Nuxt UI**, **Vite+**, and **NuxtFlare** on **Cloudflare Workers**.
 
 ## Conventions
 
 - **Config**: Enable Cloudflare primitives and features in `nuxt.config.ts` under `flare: { ... }`.
-- **Database**: Define Drizzle ORM schemas in `flare/db/schema/` (aliased as `#db` / `#db/`). Use `db`, `schema`, and `dz` (Drizzle-Zod) in `server/` routes.
+- **Database**: Place Drizzle ORM schemas in `flare/db/schema/` (aliased as `#db` / `#db/`) and data helpers in `flare/db/data/`, never in `server/db/`. Use `db`, `schema`, and `dz` (Drizzle-Zod) in `server/`.
 - **Server Handlers**: Place Nitro HTTP routes in `server/api/` and `server/routes/`, queues in `server/queues/`, jobs in `server/jobs/`, agents in `server/agents/`, bots in `server/bots/`, and MCP servers in `server/mcp/`.
-- **Imports in Nuxt 5**: Import Nitro/H3 helpers explicitly from `"nuxt/server"` (`defineEventHandler`, `createError`, `readBody`, `getQuery`, etc.).
+- **Components & Composables**: Use NuxtFlare's `Flare*` components (`<FlareWelcome />`, `<FlareImg />`, `<FlareDropZone />`, `<FlareImgCropper />`, `<FlareImgStudio />`, `<FlareSignedIn />`, `<FlareSignedOut />`, `<FlareAuthState />`, `<FlareRealtimeCursors />`).
+- **Imports in Nuxt 5**: Import Nitro/H3 helpers explicitly from `"nuxt/server"` (`defineEventHandler`, `createError`, `readBody`, `getQuery`, `getRouterParam`, etc.).
 - **CLI**:
   - `vp dev` — local development with Miniflare 4 emulation
   - `vp check` — format, lint, and type-check
