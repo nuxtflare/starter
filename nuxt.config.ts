@@ -4,7 +4,8 @@ import pkg from "./package.json" with { type: "json" }
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-22",
   css: ["~/assets/css/main.css"],
-
+  devtools: { enabled: false },
+  nitroLegacy: false,
   modules: ["@nuxt/ui", "nuxtflare"],
 
   // Enable Cloudflare edge primitives as you need them:
